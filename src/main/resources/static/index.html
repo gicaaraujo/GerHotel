@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+	
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>
+        Bem-vindo ao sistema de gerenciamento de hotéis!
+    </h1>
+    <br>
+    <br>
+</header>
+
+<div class="container mt-5">
+    <div class="col-md-4 mx-auto">
+        <div class="card text-center">
+            <div class="card-header">Acessar Sistema</div>
+            <div class="card-body">
+                <form id="loginform">
+                    <label for="username" class="form-label">Usuário</label>
+                    <input type="text" class="form-control" id="username" required>
+                    <label for="password" class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="password" required>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (optional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript de Validação -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const loginform = document.getElementById("loginform");
+
+    loginform.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (username === "adm" && password === "123456") {
+            window.location.href = "ADM.html";
+        } else if (username === "user" && password === "123") {
+            window.location.href = "principal.html";
+        } else {
+            alert("Credenciais inválidas!");
+        }
+    });
+});
+</script>
+</body>
+</html>
